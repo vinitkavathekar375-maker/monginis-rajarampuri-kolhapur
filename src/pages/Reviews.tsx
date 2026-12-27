@@ -1,74 +1,76 @@
-import { AlertCircle, ExternalLink, Star, StarHalf } from 'lucide-react';
+import { ExternalLink, Star, StarHalf } from 'lucide-react';
 import { BUSINESS } from '../data/business';
 import { REFERENCE_PDF_REVIEWS } from '../data/products';
+import { SectionRuleTitle } from '../components/BotanicalFiligree';
 import { ReviewCard } from '../components/ReviewCard';
 import { AnimatedStat, RevealGroup } from '../components/ScrollAnimations';
 import { ExternalLinkButton } from '../components/Button';
 
 export function ReviewsPage() {
   return (
-    <div className="min-h-screen py-section-sm lg:py-section-lg bg-surface">
-      <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
-        {/* Verified Monginis Listing Rating Hero */}
-        <section className="bg-vanilla/70 rounded-xl border border-outline-variant p-gutter-lg sm:p-gutter-xl mb-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center shadow-cocoa-sm">
+    <div className="max-w-7xl w-full mx-auto px-page-margin py-gutter-lg pb-section-sm flex flex-col gap-gutter-xl">
+      {/* Sage Rating Summary Hero */}
+      <section className="rounded-xl bg-sage text-white p-gutter-lg sm:p-gutter-xl shadow-botanical-md">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-7 flex flex-col gap-gutter-sm">
-            <span className="font-label text-label-md text-secondary uppercase tracking-wider">
-              {BUSINESS.name} · Google Maps Listing
+            <span className="font-label text-label-md text-white/85 uppercase tracking-wider">
+              {BUSINESS.name} · Google Maps
             </span>
-            <h1 className="font-display text-display-md-mobile lg:text-display-md text-on-surface">
-              Customer Reviews
+            <h1 className="font-display text-display-md-mobile lg:text-display-md text-white">
+              Loved by Kolhapur
             </h1>
-            <p className="text-body-lg text-on-surface-variant text-pretty">
-              Verified rating strictly from the {BUSINESS.name}, {BUSINESS.branch} Google listing
-              at {BUSINESS.shortAddress}.
+            <p className="font-body text-body-md text-white/90 max-w-prose">
+              Verified Google rating for our {BUSINESS.branch} 1st Lane bakery and cake shop.
             </p>
-            <div className="pt-gutter-sm">
-              <ExternalLinkButton href={BUSINESS.googleMapsUrl} variant="primary" size="md">
-                View Original Google Listing
+            <div className="pt-gutter-xs">
+              <ExternalLinkButton href={BUSINESS.googleMapsUrl} variant="primary" size="lg">
+                <span>View Google Listing</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
               </ExternalLinkButton>
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-xs shadow-cocoa-sm">
-            <AnimatedStat
-              value={BUSINESS.rating.value}
-              decimals={1}
-              className="font-display text-display-lg text-on-surface"
-            />
-            <div className="flex items-center gap-1 text-secondary" aria-label="4.4 out of 5 stars">
-              <Star className="w-5 h-5 fill-secondary text-secondary" aria-hidden="true" />
-              <Star className="w-5 h-5 fill-secondary text-secondary" aria-hidden="true" />
-              <Star className="w-5 h-5 fill-secondary text-secondary" aria-hidden="true" />
-              <Star className="w-5 h-5 fill-secondary text-secondary" aria-hidden="true" />
-              <StarHalf className="w-5 h-5 fill-secondary text-secondary" aria-hidden="true" />
+          <div className="lg:col-span-5 rounded-lg bg-surface-container-lowest text-on-surface p-gutter-lg shadow-botanical-lg flex items-center justify-between gap-gutter-md">
+            <div className="flex flex-col">
+              <AnimatedStat
+                value={BUSINESS.rating.value}
+                decimals={1}
+                className="font-display text-display-md text-sage-dark"
+              />
+              <span className="font-label text-label-md text-on-surface-variant tabular-nums">
+                <AnimatedStat value={BUSINESS.rating.reviewCount} decimals={0} /> Verified Reviews
+              </span>
             </div>
-            <p className="font-title text-title-md text-on-surface tabular-nums">
-              <AnimatedStat value={BUSINESS.rating.reviewCount} decimals={0} /> Verified Reviews
-            </p>
-            <p className="text-body-sm text-on-surface-variant">
-              {BUSINESS.priceRange} · {BUSINESS.category}
-            </p>
+            <div className="flex flex-col items-end gap-gutter-xs">
+              <div className="flex items-center gap-0.5 text-terracotta" aria-label="4.4 out of 5 stars">
+                <Star className="w-5 h-5 fill-terracotta text-terracotta" aria-hidden="true" />
+                <Star className="w-5 h-5 fill-terracotta text-terracotta" aria-hidden="true" />
+                <Star className="w-5 h-5 fill-terracotta text-terracotta" aria-hidden="true" />
+                <Star className="w-5 h-5 fill-terracotta text-terracotta" aria-hidden="true" />
+                <StarHalf className="w-5 h-5 fill-terracotta text-terracotta" aria-hidden="true" />
+              </div>
+              <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
+                {BUSINESS.priceRange}
+              </span>
+            </div>
           </div>
-        </section>
-
-        {/* Source transparency note */}
-        <div className="mb-gutter-lg rounded-md bg-secondary-container/45 border border-caramel/40 p-gutter-md flex items-start gap-gutter-sm">
-          <AlertCircle className="w-5 h-5 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
-          <p className="text-body-sm text-on-surface">
-            <strong>Rating Note:</strong> The <strong>4.4 ★ (172 reviews)</strong> rating above is
-            from the official Google Maps listing for {BUSINESS.name}, {BUSINESS.branch}. Please
-            visit the original listing to browse the latest customer reviews.
-          </p>
         </div>
+      </section>
 
-        {/* Review Cards */}
-        <RevealGroup className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <section className="flex flex-col gap-gutter-lg">
+        <SectionRuleTitle title="Guest Highlights" />
+
+        <RevealGroup className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
           {REFERENCE_PDF_REVIEWS.map((review) => (
-            <ReviewCard key={review.id} review={review} variant="full" />
+            <ReviewCard key={review.id} review={review} />
           ))}
         </RevealGroup>
-      </div>
+
+        <p className="text-body-sm text-on-surface-variant text-center">
+          Note: The 4.4 ★ (172 reviews) summary belongs strictly to {BUSINESS.name},{' '}
+          {BUSINESS.branch}. Visit the original Google listing to browse the latest customer reviews.
+        </p>
+      </section>
     </div>
   );
 }

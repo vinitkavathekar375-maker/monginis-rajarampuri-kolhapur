@@ -4,15 +4,12 @@ import {
   AlertCircle,
   CheckCircle2,
   Clock,
-  ExternalLink,
-  Mail,
-  Map,
   MapPin,
-  MessageCircle,
   Navigation,
-  Phone,
+  Store,
 } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { FiligreeCornerSmall } from '../components/BotanicalFiligree';
 import { Button, ExternalLinkButton } from '../components/Button';
 
 interface FormState {
@@ -20,14 +17,7 @@ interface FormState {
   contact: string;
   item: string;
   service: string;
-  preferredDate: string;
   message: string;
-}
-
-interface FormErrors {
-  name?: string;
-  contact?: string;
-  item?: string;
 }
 
 export function ContactPage() {
@@ -39,10 +29,9 @@ export function ContactPage() {
     contact: '',
     item: itemFromQuery,
     service: 'Takeaway',
-    preferredDate: '',
     message: '',
   });
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -52,378 +41,224 @@ export function ContactPage() {
     }
   }, [itemFromQuery]);
 
-  const validate = (): FormErrors => {
-    const next: FormErrors = {};
-    if (form.name.trim().length < 2) {
-      next.name = 'Please enter your name (at least 2 characters).';
-    }
-    if (form.item.trim().length < 2) {
-      next.item = 'Please tell us what cake, item, or occasion you are enquiring about.';
-    }
-    const contactVal = form.contact.trim();
-    if (!contactVal) {
-      next.contact = 'Please enter a phone number or email so the bakery can follow up.';
-    } else {
-      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactVal);
-      const isPhone = /^[+\d][\d\s-]{7,}$/.test(contactVal);
-      if (!isEmail && !isPhone) {
-        next.contact = 'Enter a valid phone number or email address.';
-      }
-    }
-    return next;
-  };
-
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const validation = validate();
-    setErrors(validation);
-    if (Object.keys(validation).length > 0) {
+    if (!form.name.trim() || !form.contact.trim() || !form.item.trim()) {
+      setError('Please fill in your name, phone or email, and occasion/item.');
       setSubmitted(false);
       return;
     }
+    const val = form.contact.trim();
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    const isPhone = /^[+\d][\d\s-]{7,}$/.test(val);
+    if (!isEmail && !isPhone) {
+      setError('Please enter a valid phone number or email address.');
+      setSubmitted(false);
+      return;
+    }
+    setError(null);
     setSubmitting(true);
     window.setTimeout(() => {
       setSubmitting(false);
       setSubmitted(true);
-    }, 300);
+    }, 280);
   };
 
-  const handleReset = () => {
-    setForm({
-      name: '',
-      contact: '',
-      item: '',
-      service: 'Takeaway',
-      preferredDate: '',
-      message: '',
-    });
-    setErrors({});
+  const handleClear = () => {
+    setForm({ name: '', contact: '', item: '', service: 'Takeaway', message: '' });
+    setError(null);
     setSubmitted(false);
   };
 
-  const errorCount = Object.keys(errors).length;
-
   return (
-    <div className="min-h-screen py-section-sm lg:py-section-lg bg-surface">
-      <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-        {/* Verified Location & Hours */}
-        <section className="lg:col-span-5 flex flex-col gap-gutter-lg">
-          <div>
-            <span className="font-label text-label-md text-secondary uppercase tracking-wider">
-              Visit {BUSINESS.name} {BUSINESS.branch}
-            </span>
-            <h1 className="font-display text-display-md-mobile lg:text-display-md text-on-surface mt-gutter-xs">
-              Contact &amp; Directions
-            </h1>
-          </div>
-
-          <div className="bg-surface-container-lowest rounded-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-cocoa-sm">
-            <div className="flex items-start gap-gutter-sm">
-              <MapPin className="w-5 h-5 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <h2 className="font-title text-title-md text-on-surface">Address</h2>
-                <p className="text-body-md text-on-surface-variant">{BUSINESS.address}</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-gutter-sm">
-              <Clock className="w-5 h-5 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <h2 className="font-title text-title-md text-on-surface">Opening Hours</h2>
-                <p className="text-body-md text-on-surface-variant">{BUSINESS.openingHoursNote}</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-gutter-sm">
-              <Phone className="w-5 h-5 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <h2 className="font-title text-title-md text-on-surface">Phone</h2>
-                {BUSINESS.phone ? (
-                  <a
-                    href={`tel:${BUSINESS.phone.replace(/\s+/g, '')}`}
-                    className="text-body-md text-primary underline hover:text-secondary"
-                  >
-                    {BUSINESS.phone}
-                  </a>
-                ) : (
-                  <p className="text-body-sm text-on-surface-variant">
-                    Visit us in Rajarampuri 1st Lane or check Google Maps for store contact details.
-                  </p>
-                )}
-              </div>
-            </div>
-
-            <div className="flex items-start gap-gutter-sm">
-              <MessageCircle className="w-5 h-5 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <h2 className="font-title text-title-md text-on-surface">WhatsApp</h2>
-                {BUSINESS.whatsapp ? (
-                  <a
-                    href={`https://wa.me/${BUSINESS.whatsapp.replace(/[^\d]/g, '')}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-body-md text-primary underline hover:text-secondary"
-                  >
-                    Chat on WhatsApp
-                  </a>
-                ) : (
-                  <p className="text-body-sm text-on-surface-variant">
-                    Use the enquiry form alongside or visit the counter for cake orders.
-                  </p>
-                )}
-              </div>
-            </div>
-
-            <div className="flex items-start gap-gutter-sm">
-              <Mail className="w-5 h-5 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <h2 className="font-title text-title-md text-on-surface">Email</h2>
-                {BUSINESS.email ? (
-                  <a
-                    href={`mailto:${BUSINESS.email}`}
-                    className="text-body-md text-primary underline hover:text-secondary"
-                  >
-                    {BUSINESS.email}
-                  </a>
-                ) : (
-                  <p className="text-body-sm text-on-surface-variant">
-                    In-store &amp; Google Maps listing enquiries currently supported.
-                  </p>
-                )}
-              </div>
-            </div>
-
-            <div className="pt-gutter-xs flex flex-wrap gap-gutter-sm">
-              <ExternalLinkButton href={BUSINESS.googleMapsUrl} variant="accent" size="md">
-                <Navigation className="w-4 h-4" aria-hidden="true" />
-                Get Directions
-              </ExternalLinkButton>
-            </div>
-          </div>
-
-          {/* Landmark & Directions Card */}
-          <div className="rounded-md border border-outline-variant bg-vanilla p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm shadow-cocoa-sm">
-            <Map className="w-10 h-10 text-secondary" aria-hidden="true" />
-            <p className="font-title text-title-md text-on-surface">
-              Rajarampuri 1st Lane · Kolhapur
-            </p>
-            <p className="text-body-sm text-on-surface-variant">
-              Landmark: Near Janta Bazaar, E Ward, Mahalaxminagar (416008)
-            </p>
-            <a
-              href={BUSINESS.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-1 inline-flex items-center gap-1.5 font-label text-label-md text-primary underline hover:text-secondary"
-            >
-              Open Location in Google Maps
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
-          </div>
-        </section>
-
-        {/* Enquiry Form */}
-        <section className="lg:col-span-7 bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter-lg sm:p-gutter-xl shadow-cocoa-sm">
-          <h2 className="font-headline text-headline-md text-on-surface mb-gutter-xs">
-            Send a Cake or Café Enquiry
-          </h2>
-          <p className="text-body-md text-on-surface-variant mb-gutter-lg">
-            Let us know what you are celebrating or planning to order for takeaway, delivery, or
-            dine-in. We’ll prepare your request details ready to share at the counter.
+    <div className="max-w-7xl w-full mx-auto px-page-margin py-gutter-lg pb-section-sm flex flex-col gap-gutter-xl">
+      {/* Sage Banner */}
+      <section className="rounded-xl bg-sage text-white p-gutter-lg sm:p-gutter-xl shadow-botanical-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div className="flex flex-col gap-gutter-xs">
+          <span className="font-label text-label-md text-white/85 uppercase tracking-wider">
+            Visit {BUSINESS.name} {BUSINESS.branch}
+          </span>
+          <h1 className="font-display text-display-md-mobile lg:text-display-md text-white">
+            Contact &amp; Directions
+          </h1>
+          <p className="font-body text-body-md text-white/90 max-w-prose">
+            Find our Rajarampuri 1st Lane bakery near Janta Bazaar or prepare a takeaway, delivery,
+            or custom cake enquiry.
           </p>
+        </div>
+        <ExternalLinkButton href={BUSINESS.googleMapsUrl} variant="primary" size="lg" className="shrink-0">
+          <Navigation className="w-4 h-4" aria-hidden="true" />
+          <span>Open Google Maps</span>
+        </ExternalLinkButton>
+      </section>
 
-          {errorCount > 0 && !submitted && (
-            <div
-              role="alert"
-              className="mb-gutter-lg rounded-md bg-non-veg/10 border border-non-veg/30 p-gutter-md flex items-start gap-gutter-sm"
-            >
-              <AlertCircle className="w-5 h-5 text-non-veg shrink-0 mt-0.5" aria-hidden="true" />
-              <p className="text-body-sm text-non-veg">
-                Please fix the {errorCount} highlighted {errorCount === 1 ? 'field' : 'fields'}{' '}
-                below before submitting your enquiry.
+      {/* Botanical Split Card */}
+      <section className="relative rounded-xl bg-surface-container border border-outline-variant p-gutter-lg sm:p-gutter-xl shadow-botanical-sm overflow-hidden">
+        <FiligreeCornerSmall side="left" className="hidden md:block absolute bottom-0 left-0 w-28 h-28" />
+        <FiligreeCornerSmall side="right" className="hidden md:block absolute bottom-0 right-0 w-28 h-28" />
+
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          {/* Left: Store Info */}
+          <div className="lg:col-span-5 flex flex-col gap-gutter-lg lg:border-r lg:border-outline-variant lg:pr-gutter-xl">
+            <div className="flex items-start gap-gutter-md">
+              <span className="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-sage-dark shrink-0">
+                <MapPin className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <div className="flex flex-col gap-gutter-xs">
+                <h2 className="font-title text-title-md text-sage-dark">Address</h2>
+                <p className="font-body text-body-md text-on-surface-variant">{BUSINESS.address}</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-gutter-md">
+              <span className="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-sage-dark shrink-0">
+                <Clock className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <div className="flex flex-col gap-gutter-xs">
+                <h2 className="font-title text-title-md text-sage-dark">Opening Hours</h2>
+                <p className="font-body text-body-md text-on-surface-variant">
+                  {BUSINESS.openingHoursNote}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-gutter-md">
+              <span className="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-sage-dark shrink-0">
+                <Store className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <div className="flex flex-col gap-gutter-xs">
+                <h2 className="font-title text-title-md text-sage-dark">Counter &amp; Pickup</h2>
+                <p className="font-body text-body-md text-on-surface-variant">
+                  Takeaway and delivery available ({BUSINESS.priceRange}). Check Google Maps or
+                  visit the counter directly to confirm custom cake orders.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Accessible Cake & Café Enquiry Form */}
+          <div id="enquiry-form" className="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div className="flex flex-col gap-gutter-xs">
+              <h2 className="font-display text-headline-md text-sage-dark">
+                Send a Cake or Café Enquiry
+              </h2>
+              <p className="font-body text-body-md text-on-surface-variant">
+                Share your details for takeaway, delivery, or custom celebration cakes.
               </p>
             </div>
-          )}
 
-          {submitted && (
-            <div
-              role="status"
-              className="mb-gutter-lg rounded-md bg-veg/10 border border-veg/30 p-gutter-md flex items-start gap-gutter-sm text-on-surface"
-            >
-              <CheckCircle2 className="w-5 h-5 text-veg shrink-0 mt-0.5" aria-hidden="true" />
-              <div className="flex flex-col gap-1">
-                <p className="font-title text-title-md text-veg">Enquiry ready!</p>
-                <p className="text-body-sm text-on-surface-variant">
-                  Thank you, <strong>{form.name}</strong>. Your {form.service.toLowerCase()} enquiry
-                  for <strong>{form.item}</strong>
-                  {form.preferredDate ? ` on ${form.preferredDate}` : ''} is validated (reply
-                  contact: <strong>{form.contact}</strong>). Please visit us at 1st Lane, near
-                  Janta Bazaar, Rajarampuri or open Google Maps Directions to confirm availability.
-                </p>
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="self-start text-label-md font-label text-primary underline mt-1"
-                >
-                  Send another enquiry
-                </button>
-              </div>
-            </div>
-          )}
-
-          <form className="flex flex-col gap-gutter-md" onSubmit={handleSubmit} noValidate>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-              <div className="flex flex-col gap-gutter-xs">
-                <label htmlFor="enquiry-name" className="font-label text-label-md text-on-surface">
-                  Your Name <span className="text-non-veg">*</span>
-                </label>
-                <input
-                  id="enquiry-name"
-                  type="text"
-                  required
-                  aria-required="true"
-                  aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? 'enquiry-name-error' : undefined}
-                  value={form.name}
-                  onChange={(e) => {
-                    setForm((f) => ({ ...f, name: e.target.value }));
-                    if (errors.name) setErrors((err) => ({ ...err, name: undefined }));
-                  }}
-                  placeholder="e.g. Aarav Patil"
-                  className="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
-                />
-                {errors.name && (
-                  <span id="enquiry-name-error" className="text-body-sm text-non-veg" role="alert">
-                    {errors.name}
-                  </span>
-                )}
+            <form onSubmit={handleSubmit} className="flex flex-col gap-gutter-md" noValidate>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div className="flex flex-col gap-gutter-xs">
+                  <label htmlFor="cust-name" className="font-label text-label-md text-sage-dark">
+                    Your Name <span className="text-non-veg">*</span>
+                  </label>
+                  <input
+                    id="cust-name"
+                    type="text"
+                    required
+                    aria-required="true"
+                    value={form.name}
+                    onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                    placeholder="e.g. Aarav Patil"
+                    className="rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 text-body-md text-on-surface focus:border-sage-dark focus:ring-1 focus:ring-sage-dark outline-none"
+                  />
+                </div>
+                <div className="flex flex-col gap-gutter-xs">
+                  <label htmlFor="cust-contact" className="font-label text-label-md text-sage-dark">
+                    Phone or Email <span className="text-non-veg">*</span>
+                  </label>
+                  <input
+                    id="cust-contact"
+                    type="text"
+                    required
+                    aria-required="true"
+                    value={form.contact}
+                    onChange={(e) => setForm((f) => ({ ...f, contact: e.target.value }))}
+                    placeholder="e.g. +91 98XXXXXXXX or email"
+                    className="rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 text-body-md text-on-surface focus:border-sage-dark focus:ring-1 focus:ring-sage-dark outline-none"
+                  />
+                </div>
               </div>
 
-              <div className="flex flex-col gap-gutter-xs">
-                <label htmlFor="enquiry-item" className="font-label text-label-md text-on-surface">
-                  Occasion or Item <span className="text-non-veg">*</span>
-                </label>
-                <input
-                  id="enquiry-item"
-                  type="text"
-                  required
-                  aria-required="true"
-                  aria-invalid={Boolean(errors.item)}
-                  aria-describedby={errors.item ? 'enquiry-item-error' : undefined}
-                  value={form.item}
-                  onChange={(e) => {
-                    setForm((f) => ({ ...f, item: e.target.value }));
-                    if (errors.item) setErrors((err) => ({ ...err, item: undefined }));
-                  }}
-                  placeholder="e.g. Rasmalai Cake / Pizza"
-                  className="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
-                />
-                {errors.item && (
-                  <span id="enquiry-item-error" className="text-body-sm text-non-veg" role="alert">
-                    {errors.item}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-              <div className="flex flex-col gap-gutter-xs">
-                <label
-                  htmlFor="enquiry-contact"
-                  className="font-label text-label-md text-on-surface"
-                >
-                  Phone or Email <span className="text-non-veg">*</span>
-                </label>
-                <input
-                  id="enquiry-contact"
-                  type="text"
-                  required
-                  aria-required="true"
-                  aria-invalid={Boolean(errors.contact)}
-                  aria-describedby={errors.contact ? 'enquiry-contact-error' : undefined}
-                  value={form.contact}
-                  onChange={(e) => {
-                    setForm((f) => ({ ...f, contact: e.target.value }));
-                    if (errors.contact) setErrors((err) => ({ ...err, contact: undefined }));
-                  }}
-                  placeholder="e.g. +91 98XXXXXXXX or email"
-                  className="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
-                />
-                {errors.contact && (
-                  <span
-                    id="enquiry-contact-error"
-                    className="text-body-sm text-non-veg"
-                    role="alert"
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div className="flex flex-col gap-gutter-xs">
+                  <label htmlFor="cust-item" className="font-label text-label-md text-sage-dark">
+                    Occasion or Item <span className="text-non-veg">*</span>
+                  </label>
+                  <input
+                    id="cust-item"
+                    type="text"
+                    required
+                    aria-required="true"
+                    value={form.item}
+                    onChange={(e) => setForm((f) => ({ ...f, item: e.target.value }))}
+                    placeholder="e.g. Rasmalai Cake 1kg"
+                    className="rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 text-body-md text-on-surface focus:border-sage-dark focus:ring-1 focus:ring-sage-dark outline-none"
+                  />
+                </div>
+                <div className="flex flex-col gap-gutter-xs">
+                  <label htmlFor="cust-service" className="font-label text-label-md text-sage-dark">
+                    Preferred Service
+                  </label>
+                  <select
+                    id="cust-service"
+                    value={form.service}
+                    onChange={(e) => setForm((f) => ({ ...f, service: e.target.value }))}
+                    className="rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 text-body-md text-on-surface focus:border-sage-dark focus:ring-1 focus:ring-sage-dark outline-none"
                   >
-                    {errors.contact}
-                  </span>
-                )}
+                    <option value="Takeaway">Takeaway</option>
+                    <option value="Delivery">Delivery</option>
+                    <option value="Dine-in">Dine-in</option>
+                    <option value="Kerbside pickup">Kerbside pickup</option>
+                  </select>
+                </div>
               </div>
 
               <div className="flex flex-col gap-gutter-xs">
-                <label
-                  htmlFor="enquiry-service"
-                  className="font-label text-label-md text-on-surface"
-                >
-                  Preferred Service
+                <label htmlFor="cust-msg" className="font-label text-label-md text-sage-dark">
+                  Message &amp; Preferred Time
                 </label>
-                <select
-                  id="enquiry-service"
-                  value={form.service}
-                  onChange={(e) => setForm((f) => ({ ...f, service: e.target.value }))}
-                  className="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
-                >
-                  <option>Takeaway</option>
-                  <option>Delivery</option>
-                  <option>Dine-in</option>
-                  <option>Kerbside pickup</option>
-                </select>
+                <textarea
+                  id="cust-msg"
+                  rows={3}
+                  value={form.message}
+                  onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                  placeholder="Share preferred pickup date, flavour, or weight..."
+                  className="rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 text-body-md text-on-surface focus:border-sage-dark focus:ring-1 focus:ring-sage-dark outline-none resize-y"
+                />
               </div>
-            </div>
 
-            <div className="flex flex-col gap-gutter-xs">
-              <label htmlFor="enquiry-date" className="font-label text-label-md text-on-surface">
-                Preferred Date / Time (Optional)
-              </label>
-              <input
-                id="enquiry-date"
-                type="text"
-                value={form.preferredDate}
-                onChange={(e) => setForm((f) => ({ ...f, preferredDate: e.target.value }))}
-                placeholder="e.g. Sunday evening, around 6 PM"
-                className="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
-              />
-            </div>
+              {error && (
+                <p role="alert" className="font-body text-body-sm text-non-veg flex items-center gap-gutter-xs">
+                  <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{error}</span>
+                </p>
+              )}
 
-            <div className="flex flex-col gap-gutter-xs">
-              <label htmlFor="enquiry-message" className="font-label text-label-md text-on-surface">
-                Message
-              </label>
-              <textarea
-                id="enquiry-message"
-                rows={4}
-                value={form.message}
-                onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                placeholder="Share preferred flavour, weight, custom text on cake, or questions..."
-                className="rounded-sm border border-outline-variant bg-surface px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-y"
-              />
-            </div>
+              {submitted && (
+                <p role="status" className="font-body text-body-sm text-veg flex items-center gap-gutter-xs">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>
+                    Thank you, <strong>{form.name}</strong>! Your {form.service.toLowerCase()}{' '}
+                    enquiry for <strong>{form.item}</strong> is ready—visit our Rajarampuri 1st
+                    Lane counter for immediate confirmation.
+                  </span>
+                </p>
+              )}
 
-            <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-              <Button type="submit" variant="primary" size="lg" disabled={submitting}>
-                {submitting ? 'Preparing Enquiry…' : 'Send Enquiry'}
-              </Button>
-              <button
-                type="button"
-                onClick={handleReset}
-                className="font-label text-label-md text-on-surface-variant hover:text-on-surface px-gutter-md py-2"
-              >
-                Clear Form
-              </button>
-            </div>
-          </form>
-        </section>
-      </div>
+              <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <Button type="submit" variant="primary" size="lg" disabled={submitting}>
+                  {submitting ? 'Preparing…' : 'Send Enquiry'}
+                </Button>
+                <Button type="button" variant="outline-sage" size="md" onClick={handleClear}>
+                  Clear Form
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

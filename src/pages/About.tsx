@@ -1,173 +1,181 @@
-import { Coffee, CreditCard, MapPin, ParkingCircle, ShoppingBag } from 'lucide-react';
+import { Coffee, CreditCard, ParkingCircle, ShoppingBag, Store } from 'lucide-react';
 import { BUSINESS } from '../data/business';
+import { FiligreeTopLeft, SectionRuleTitle } from '../components/BotanicalFiligree';
 import { RevealGroup } from '../components/ScrollAnimations';
-import { SectionHeading } from '../components/SectionHeading';
-import { ExternalLinkButton, LinkButton } from '../components/Button';
+import { LinkButton } from '../components/Button';
 
 export function AboutPage() {
   return (
     <div>
-      {/* Editorial Intro */}
-      <section className="py-section-sm lg:py-section-lg bg-surface">
-        <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div className="lg:col-span-6 flex flex-col gap-gutter-md">
-            <span className="font-label text-label-md text-secondary uppercase tracking-wider">
-              Our Story · {BUSINESS.branch}, {BUSINESS.city}
-            </span>
-            <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
-              {BUSINESS.tagline}
-            </h1>
-            <p className="text-body-lg text-on-surface-variant max-w-prose text-pretty">
-              Welcome to {BUSINESS.name} ({BUSINESS.marathiName}) in {BUSINESS.branch},{' '}
-              {BUSINESS.city}—a neighbourhood destination near Janta Bazaar offering celebration
-              cakes, pastries, and savoury bakery favourites for takeaway and delivery.
-            </p>
-            <p className="text-body-md text-on-surface-variant flex items-start gap-2">
-              <MapPin className="w-4 h-4 text-secondary shrink-0 mt-1" aria-hidden="true" />
-              <span>{BUSINESS.address}</span>
-            </p>
-            <div className="flex flex-wrap gap-gutter-md pt-gutter-xs">
-              <LinkButton to="/products" variant="primary" size="md">
-                Explore Our Products
-              </LinkButton>
-              <ExternalLinkButton href={BUSINESS.googleMapsUrl} variant="secondary" size="md">
-                View on Google Maps
-              </ExternalLinkButton>
-            </div>
-          </div>
+      {/* Diagonal Sage Intro Hero */}
+      <div className="relative overflow-hidden bg-surface">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:block absolute inset-y-0 right-0 w-[44%] bg-sage-soft/45"
+          style={{ clipPath: 'polygon(22% 0, 100% 0, 100% 100%, 0% 100%)' }}
+        />
 
-          <div className="lg:col-span-6">
-            <div className="rounded-xl overflow-hidden border border-outline-variant shadow-cocoa-md bg-surface-container-lowest group">
-              <div className="aspect-[16/9] overflow-hidden bg-vanilla">
+        <section className="relative z-10 max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-section-sm">
+          <FiligreeTopLeft className="hidden md:block absolute -top-2 left-2 w-40 h-40" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div className="lg:col-span-6 flex flex-col items-start gap-gutter-md md:pl-gutter-xl">
+              <span className="inline-flex items-center gap-gutter-xs rounded-full bg-primary-container px-gutter-md py-1.5 font-label text-label-md text-on-primary-container">
+                <Store className="w-4 h-4" aria-hidden="true" />
+                Our Story &amp; Ambience
+              </span>
+              <h1 className="font-display text-display-md-mobile lg:text-display-md text-sage-dark text-balance">
+                {BUSINESS.tagline}
+              </h1>
+              <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                Located on Rajarampuri 1st Lane near Janta Bazaar, {BUSINESS.name} (
+                {BUSINESS.marathiName}) brings together celebration cakes, chilled pastry counters,
+                and takeaway/delivery favourites for families and friends across Kolhapur.
+              </p>
+              <LinkButton to="/contact" variant="outline-terracotta" size="lg">
+                Visit Our Shop
+              </LinkButton>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="bg-surface-container-lowest p-gutter-sm hero-organic-mask shadow-botanical-lg border border-outline-variant/60 overflow-hidden">
                 <img
                   src="/assets/bakery/storefront.jpg"
-                  alt="Monginis Cake Shop Rajarampuri storefront showing signage"
+                  alt="Monginis Cake Shop Rajarampuri storefront signboard"
                   loading="eager"
                   decoding="async"
-                  className="photo-crop-clean"
+                  className="w-full h-[300px] lg:h-[380px] object-cover hero-organic-mask"
                 />
               </div>
-              <p className="px-gutter-md py-gutter-sm text-body-sm text-on-surface-variant border-t border-outline-variant">
-                Original storefront photograph from the supplied listing ({BUSINESS.rating.value} ★ ·{' '}
-                {BUSINESS.rating.reviewCount} reviews).
-              </p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      {/* Visual Story & Atmosphere */}
-      <section className="py-section-sm lg:py-section-lg bg-vanilla/60 border-y border-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
-          <SectionHeading
-            title="Warm Seating & Welcoming Ambience"
-            description="Photographs included in the supplied reference PDF highlighting an inviting bakery entrance, seating space, and pastry counter."
-          />
-
-          <RevealGroup className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-            <article className="reveal-item rounded-md overflow-hidden border border-outline-variant bg-surface-container-lowest shadow-cocoa-sm group">
-              <div className="aspect-[4/3] overflow-hidden bg-vanilla">
-                <img
-                  src="/assets/bakery/ambience-entrance.jpg"
-                  alt="Bakery entrance at night from reference PDF"
-                  loading="lazy"
-                  decoding="async"
-                  className="photo-crop-clean"
-                />
-              </div>
-              <div className="p-gutter-md border-t border-outline-variant/60">
-                <h3 className="font-title text-title-md text-on-surface">Welcoming Entrance</h3>
-                <p className="text-body-sm text-on-surface-variant">
-                  Ambience reference photo from PDF
+      <div className="max-w-7xl w-full mx-auto px-page-margin py-section-sm flex flex-col gap-section-sm">
+        {/* Sage 3-Circle Ambience Showcase (Real Store/Ambience Photos!) */}
+        <section className="rounded-xl bg-sage text-on-primary p-gutter-lg sm:p-gutter-xl shadow-botanical-md">
+          <div className="flex flex-col gap-gutter-xl">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+              <div className="flex flex-col gap-gutter-xs">
+                <h2 className="font-display text-headline-lg text-white">
+                  Warm Seating &amp; Welcoming Ambience
+                </h2>
+                <p className="font-body text-body-md text-white/90 max-w-prose">
+                  Original bakery &amp; ambience photographs accompanying our Rajarampuri shop
+                  listing.
                 </p>
               </div>
-            </article>
+              <LinkButton to="/gallery" variant="outline-light" size="md" className="shrink-0">
+                Explore Gallery
+              </LinkButton>
+            </div>
 
-            <article className="reveal-item rounded-md overflow-hidden border border-outline-variant bg-surface-container-lowest shadow-cocoa-sm group">
-              <div className="aspect-[4/3] overflow-hidden bg-vanilla">
-                <img
-                  src="/assets/bakery/ambience-seating.jpg"
-                  alt="Dine-in seating area from reference PDF"
-                  loading="lazy"
-                  decoding="async"
-                  className="photo-crop-clean"
-                />
-              </div>
-              <div className="p-gutter-md border-t border-outline-variant/60">
-                <h3 className="font-title text-title-md text-on-surface">Dine-In Seating</h3>
-                <p className="text-body-sm text-on-surface-variant">
-                  Ambience reference photo from PDF
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/25">
+              <div className="flex flex-col items-center text-center gap-gutter-sm px-gutter-md py-gutter-sm">
+                <div className="w-44 h-44 rounded-full bg-surface-container-lowest p-1.5 shadow-botanical-lg border-4 border-sage-light/60 overflow-hidden">
+                  <img
+                    src="/assets/bakery/ambience-entrance.jpg"
+                    alt="Welcoming bakery evening entrance"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover rounded-full"
+                  />
+                </div>
+                <h3 className="font-headline text-headline-sm text-white pt-gutter-xs">
+                  Welcoming Entrance
+                </h3>
+                <p className="font-body text-body-sm text-white/85">
+                  Easy street-level access off Rajarampuri 1st Lane.
                 </p>
               </div>
-            </article>
 
-            <article className="reveal-item rounded-md overflow-hidden border border-outline-variant bg-surface-container-lowest shadow-cocoa-sm group">
-              <div className="aspect-[4/3] overflow-hidden bg-vanilla">
-                <img
-                  src="/assets/pastries/pastry-display.jpg"
-                  alt="Pastry display counter from reference PDF"
-                  loading="lazy"
-                  decoding="async"
-                  className="photo-crop-clean"
-                />
-              </div>
-              <div className="p-gutter-md border-t border-outline-variant/60">
-                <h3 className="font-title text-title-md text-on-surface">Pastry &amp; Cake Counter</h3>
-                <p className="text-body-sm text-on-surface-variant">
-                  Display reference photo from PDF
+              <div className="flex flex-col items-center text-center gap-gutter-sm px-gutter-md py-gutter-sm">
+                <div className="w-44 h-44 rounded-full bg-surface-container-lowest p-1.5 shadow-botanical-lg border-4 border-sage-light/60 overflow-hidden">
+                  <img
+                    src="/assets/bakery/ambience-seating.jpg"
+                    alt="Dine-in seating area"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover rounded-full"
+                  />
+                </div>
+                <h3 className="font-headline text-headline-sm text-white pt-gutter-xs">
+                  Dine-In Seating
+                </h3>
+                <p className="font-body text-body-sm text-white/85">
+                  Relaxed tables for coffee, pastries, and warm café plates.
                 </p>
               </div>
-            </article>
-          </RevealGroup>
-        </div>
-      </section>
 
-      {/* Services & Amenities */}
-      <section className="py-section-sm lg:py-section-lg bg-surface">
-        <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
-          <div className="mb-gutter-xl">
-            <SectionHeading
-              eyebrow="Listing & Reference Details"
-              title="Available Services & Amenities"
-              description="Takeaway and delivery are verified on the Monginis listing. Additional attributes below are taken from Page 7 of the supplied PDF—please confirm in-store."
-            />
+              <div className="flex flex-col items-center text-center gap-gutter-sm px-gutter-md py-gutter-sm">
+                <div className="w-44 h-44 rounded-full bg-surface-container-lowest p-1.5 shadow-botanical-lg border-4 border-sage-light/60 overflow-hidden">
+                  <img
+                    src="/assets/pastries/pastry-display.jpg"
+                    alt="Chilled pastry and cake display counter"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover rounded-full"
+                  />
+                </div>
+                <h3 className="font-headline text-headline-sm text-white pt-gutter-xs">
+                  Pastry &amp; Cake Counter
+                </h3>
+                <p className="font-body text-body-sm text-white/85">
+                  Freshly stocked celebration cakes and chilled slices.
+                </p>
+              </div>
+            </div>
           </div>
+        </section>
 
-          <RevealGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-            <div className="reveal-item bg-surface-container-lowest rounded-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs shadow-cocoa-sm">
-              <ShoppingBag className="w-6 h-6 text-secondary" aria-hidden="true" />
-              <h3 className="font-title text-title-md text-on-surface mt-1">Service Options</h3>
-              <p className="text-body-md text-on-surface-variant">
+        {/* 4-Card Service & Amenities Row */}
+        <section aria-label="Services and amenities" className="flex flex-col gap-gutter-lg">
+          <SectionRuleTitle title="Services & Amenities" />
+
+          <RevealGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <article className="reveal-item rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-botanical-sm">
+              <span className="w-8 h-8 rounded-full border border-sage-dark/40 flex items-center justify-center text-sage-dark">
+                <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <h3 className="font-title text-title-md text-sage-dark">Service Options</h3>
+              <p className="font-body text-body-sm text-on-surface-variant">
                 {BUSINESS.referenceAmenities.serviceOptions.join(', ')}.
               </p>
-            </div>
+            </article>
 
-            <div className="reveal-item bg-surface-container-lowest rounded-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs shadow-cocoa-sm">
-              <Coffee className="w-6 h-6 text-secondary" aria-hidden="true" />
-              <h3 className="font-title text-title-md text-on-surface mt-1">Offerings &amp; Planning</h3>
-              <p className="text-body-md text-on-surface-variant">
-                Coffee served alongside quick-visit bakery treats.
+            <article className="reveal-item rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-botanical-sm">
+              <span className="w-8 h-8 rounded-full border border-sage-dark/40 flex items-center justify-center text-sage-dark">
+                <Coffee className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <h3 className="font-title text-title-md text-sage-dark">Offerings</h3>
+              <p className="font-body text-body-sm text-on-surface-variant">
+                Coffee, quick bites, celebration cakes &amp; hot snacks.
               </p>
-            </div>
+            </article>
 
-            <div className="reveal-item bg-surface-container-lowest rounded-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs shadow-cocoa-sm">
-              <CreditCard className="w-6 h-6 text-secondary" aria-hidden="true" />
-              <h3 className="font-title text-title-md text-on-surface mt-1">Payments</h3>
-              <p className="text-body-md text-on-surface-variant">
+            <article className="reveal-item rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-botanical-sm">
+              <span className="w-8 h-8 rounded-full border border-sage-dark/40 flex items-center justify-center text-sage-dark">
+                <CreditCard className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <h3 className="font-title text-title-md text-sage-dark">Payments</h3>
+              <p className="font-body text-body-sm text-on-surface-variant">
                 {BUSINESS.referenceAmenities.payments.join(', ')}.
               </p>
-            </div>
+            </article>
 
-            <div className="reveal-item bg-surface-container-lowest rounded-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs shadow-cocoa-sm">
-              <ParkingCircle className="w-6 h-6 text-secondary" aria-hidden="true" />
-              <h3 className="font-title text-title-md text-on-surface mt-1">Parking &amp; Ownership</h3>
-              <p className="text-body-md text-on-surface-variant">
+            <article className="reveal-item rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-botanical-sm">
+              <span className="w-8 h-8 rounded-full border border-sage-dark/40 flex items-center justify-center text-sage-dark">
+                <ParkingCircle className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <h3 className="font-title text-title-md text-sage-dark">Visit &amp; Parking</h3>
+              <p className="font-body text-body-sm text-on-surface-variant">
                 {BUSINESS.referenceAmenities.parking.join(', ')}. {BUSINESS.referenceAmenities.ownership}.
               </p>
-            </div>
+            </article>
           </RevealGroup>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

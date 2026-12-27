@@ -1,115 +1,105 @@
 import { useEffect, useRef } from 'react';
-import { Star } from 'lucide-react';
+import { ArrowRight, Coffee, Heart, Leaf, Star } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { BUSINESS } from '../data/business';
 import { initHeroAnimations } from '../animations/gsapAnimations';
+import { FiligreeBottomRight, FiligreeTopLeft, HeroWaveDivider } from './BotanicalFiligree';
 import { LinkButton } from './Button';
+import { Navbar } from './Navbar';
 
 export function Hero() {
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     return initHeroAnimations(sectionRef.current);
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative overflow-hidden py-section-sm lg:py-section-lg bg-surface cream-dots-bg"
-    >
-      {/* Floating decorative CSS bakery shapes */}
+    <div ref={sectionRef} className="relative overflow-hidden bg-surface">
+      {/* Diagonal Sage Backdrop on right (desktop) */}
       <div
-        className="hero-parallax-layer pointer-events-none absolute inset-0 overflow-hidden"
         aria-hidden="true"
-      >
-        <span className="float-crumb absolute top-14 left-8 sm:left-14 w-3 h-3 rounded-full bg-caramel/45" />
-        <span className="float-star absolute top-24 right-[38%] w-4 h-4 rounded-sm rotate-45 bg-strawberry-pink/55" />
-        <span className="float-crumb-delay absolute bottom-20 left-1/4 w-2.5 h-2.5 rounded-full bg-soft-peach" />
-        <span className="float-star absolute bottom-12 right-12 w-3.5 h-3.5 rounded-full bg-caramel/35" />
-        <span className="float-crumb absolute top-1/2 left-[4%] w-2 h-2 rounded-full bg-strawberry-pink/40" />
-        <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-soft-peach/30 blur-3xl" />
-        <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-vanilla/90 blur-2xl" />
-      </div>
+        className="hero-parallax-layer pointer-events-none hidden lg:block absolute inset-y-0 right-0 w-[46%] bg-sage-soft/45"
+        style={{ clipPath: 'polygon(22% 0, 100% 0, 100% 100%, 0% 100%)' }}
+      />
 
-      <div className="relative max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-        {/* Left editorial copy */}
-        <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
-          <div className="hero-stagger inline-flex items-center gap-gutter-xs self-start rounded-full bg-vanilla px-gutter-md py-1.5 border border-outline-variant shadow-cocoa-sm">
-            <Star className="w-4 h-4 fill-secondary text-secondary shrink-0" aria-hidden="true" />
-            <span className="font-label text-label-md text-on-surface tabular-nums">
-              {BUSINESS.rating.value} ★ ({BUSINESS.rating.reviewCount} Reviews) · {BUSINESS.branch},{' '}
-              {BUSINESS.city}
+      <Navbar overlay />
+
+      <section id="top" className="relative z-10 max-w-7xl mx-auto px-page-margin pt-gutter-md pb-section-lg">
+        {/* Top-Left Botanical Corner Filigree */}
+        <FiligreeTopLeft className="hidden md:block absolute -top-2 left-2 w-48 h-48 float-leaf" />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          {/* Hero Copy Column */}
+          <div className="lg:col-span-6 flex flex-col items-start gap-gutter-lg md:pl-gutter-xl pt-gutter-md">
+            <span className="hero-stagger inline-flex items-center gap-gutter-xs rounded-full bg-primary-container px-gutter-md py-1.5 font-label text-label-md text-on-primary-container tabular-nums shadow-botanical-sm">
+              <Star className="w-4 h-4 fill-terracotta text-terracotta shrink-0" aria-hidden="true" />
+              {BUSINESS.rating.value} ★ ({BUSINESS.rating.reviewCount} Reviews) · Rajarampuri 1st Ln
             </span>
-          </div>
 
-          <h1 className="hero-stagger font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
-            Every Celebration Deserves Something Sweet.
-          </h1>
+            <h1 className="hero-stagger font-display text-display-lg-mobile lg:text-display-lg text-sage-dark text-balance">
+              Every Celebration Deserves Something Sweet.
+            </h1>
 
-          <p className="hero-stagger font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
-            Discover delightful cakes, delicious treats and bakery favourites made to make every
-            moment special.
-          </p>
+            <p className="hero-stagger font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Freshly baked celebration cakes, layered pastries, handcrafted café pizzas, and warm
+              bakery snacks—made for Kolhapur’s everyday cravings and milestone moments.
+            </p>
 
-          <div className="hero-stagger flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-            <LinkButton to="/menu" variant="primary" size="lg" className="w-full sm:w-auto">
-              Explore Our Menu
-            </LinkButton>
-            <LinkButton to="/about" variant="secondary" size="lg" className="w-full sm:w-auto">
-              Discover Our Story
-            </LinkButton>
-          </div>
-        </div>
-
-        {/* Right hero media — real PDF cake photo framed cleanly to keep resolution crisp */}
-        <div className="lg:col-span-6 flex justify-center lg:justify-end">
-          <div className="hero-media-card relative w-full max-w-md rounded-xl overflow-hidden border border-outline-variant shadow-cocoa-md bg-surface-container-lowest">
-            {/* Editorial patisserie showcase framing so compact PDF photograph stays sharp & balanced */}
-            <div className="relative patisserie-frame p-6 sm:p-8 flex flex-col items-center justify-center overflow-hidden">
-              {/* Subtle CSS decorative halo & dashed pastry ring */}
-              <div
-                className="pointer-events-none absolute inset-4 rounded-xl border border-dashed border-caramel/40"
-                aria-hidden="true"
-              />
-              <div
-                className="pointer-events-none absolute -top-6 -right-6 w-24 h-24 rounded-full bg-strawberry-pink/25"
-                aria-hidden="true"
-              />
-              <div
-                className="pointer-events-none absolute -bottom-6 -left-6 w-24 h-24 rounded-full bg-soft-peach/45"
-                aria-hidden="true"
-              />
-
-              <div className="relative z-10 w-56 h-56 sm:w-64 sm:h-64 rounded-full overflow-hidden border-4 border-white shadow-cocoa-md bg-vanilla group">
-                <img
-                  src="/assets/cakes/special-cake.jpg"
-                  alt="Special chocolate celebration cake with white cream roses from Monginis Cake Shop"
-                  loading="eager"
-                  decoding="async"
-                  className="photo-crop-square"
-                />
-              </div>
-
-              <div className="relative z-10 mt-4 flex items-center gap-2 text-label-sm font-label text-secondary">
-                <span className="w-1.5 h-1.5 rounded-full bg-caramel" aria-hidden="true" />
-                <span>Original Cake Photo · Rajarampuri</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-caramel" aria-hidden="true" />
-              </div>
+            <div className="hero-stagger flex flex-wrap items-center gap-gutter-md">
+              <LinkButton to="/menu" variant="outline-terracotta" size="lg">
+                Explore Menu
+              </LinkButton>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-sage-dark hover:text-terracotta transition-colors px-gutter-sm py-2.5"
+              >
+                <span>Visit &amp; Directions</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
             </div>
 
-            <div className="p-gutter-md bg-surface-container-lowest border-t border-outline-variant flex items-center justify-between gap-gutter-md">
-              <div>
-                <p className="font-title text-title-md text-on-surface">{BUSINESS.name}</p>
-                <p className="text-body-sm text-on-surface-variant tabular-nums">
-                  Takeaway · Delivery · ₹200–400
-                </p>
+            {/* 3 Circular Feature Badges */}
+            <div className="hero-stagger flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <div className="flex items-center gap-gutter-sm">
+                <span className="w-10 h-10 rounded-full bg-sage-light/70 border border-sage-dark/20 flex items-center justify-center text-sage-dark">
+                  <Leaf className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <span className="font-label text-label-md text-on-surface">Freshly Baked</span>
               </div>
-              <span className="rounded-full bg-secondary-container text-on-secondary-container px-gutter-md py-1 font-label text-label-md shrink-0">
-                Opens 10 AM Sun
-              </span>
+              <div className="flex items-center gap-gutter-sm">
+                <span className="w-10 h-10 rounded-full bg-sage-light/70 border border-sage-dark/20 flex items-center justify-center text-sage-dark">
+                  <Heart className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <span className="font-label text-label-md text-on-surface">Custom Cakes</span>
+              </div>
+              <div className="flex items-center gap-gutter-sm">
+                <span className="w-10 h-10 rounded-full bg-sage-light/70 border border-sage-dark/20 flex items-center justify-center text-sage-dark">
+                  <Coffee className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <span className="font-label text-label-md text-on-surface">Café &amp; Dine-In</span>
+              </div>
             </div>
           </div>
+
+          {/* Hero Organic Wave-Cut Cake Photography Frame */}
+          <div className="lg:col-span-6 relative">
+            <div className="hero-media-card relative bg-surface-container-lowest p-gutter-sm hero-organic-mask shadow-botanical-lg border border-outline-variant/60 overflow-hidden group">
+              <img
+                src="/assets/food/special-cake.jpg"
+                alt="Two-tier celebration cake with fresh berries and dark chocolate curls"
+                loading="eager"
+                decoding="async"
+                className="w-full h-[360px] lg:h-[460px] object-cover hero-organic-mask editorial-photo"
+              />
+            </div>
+
+            <FiligreeBottomRight className="hidden md:block absolute -bottom-8 -right-6 w-44 h-44" />
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <HeroWaveDivider />
+    </div>
   );
 }

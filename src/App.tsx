@@ -18,7 +18,6 @@ function ScrollToTop() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    // Refresh ScrollTrigger positions cleanly after route changes
     const id = window.setTimeout(() => {
       ScrollTrigger.refresh();
     }, 80);
@@ -28,28 +27,37 @@ function ScrollToTop() {
   return null;
 }
 
+function LayoutShell() {
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
+
+  return (
+    <div className="min-h-screen flex flex-col border-x-4 sm:border-x-8 border-sage/30 bg-surface text-on-surface">
+      {!isHome && <Navbar />}
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/menu" element={<MenuPage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/reviews" element={<ReviewsPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ScrollToTop />
         <ScrollProgressBar />
-        <div className="min-h-screen flex flex-col bg-surface text-on-surface">
-          <Navbar />
-          <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/menu" element={<MenuPage />} />
-              <Route path="/products" element={<ProductsPage />} />
-              <Route path="/gallery" element={<GalleryPage />} />
-              <Route path="/reviews" element={<ReviewsPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="*" element={<HomePage />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
+        <LayoutShell />
       </BrowserRouter>
     </MotionConfig>
   );

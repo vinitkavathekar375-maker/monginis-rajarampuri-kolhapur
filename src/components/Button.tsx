@@ -1,7 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-type ButtonVariant = 'primary' | 'secondary' | 'accent' | 'cream' | 'outline-light';
+type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'outline-terracotta'
+  | 'outline-sage'
+  | 'outline-light';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface BaseProps {
@@ -13,26 +18,26 @@ interface BaseProps {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-primary text-on-primary hover:bg-on-primary-container focus-visible:outline-primary',
+    'bg-terracotta hover:bg-terracotta-dark text-on-terracotta shadow-botanical-sm focus-visible:outline-terracotta',
   secondary:
-    'bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-vanilla focus-visible:outline-primary',
-  accent:
-    'bg-secondary text-on-secondary hover:bg-primary focus-visible:outline-secondary',
-  cream:
-    'bg-warm-cream text-on-surface hover:bg-vanilla focus-visible:outline-warm-cream',
+    'bg-sage-dark hover:bg-sage text-white shadow-botanical-sm focus-visible:outline-sage-dark',
+  'outline-terracotta':
+    'border-2 border-terracotta text-terracotta hover:bg-terracotta hover:text-on-terracotta focus-visible:outline-terracotta',
+  'outline-sage':
+    'border border-sage-dark text-sage-dark hover:bg-sage-dark hover:text-white focus-visible:outline-sage-dark',
   'outline-light':
-    'border border-soft-peach text-on-primary hover:bg-on-primary-container focus-visible:outline-soft-peach',
+    'border border-white/80 text-white hover:bg-white hover:text-sage-dark focus-visible:outline-white',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
   sm: 'px-gutter-md py-1.5 text-label-md',
   md: 'px-gutter-lg py-2.5 text-label-lg',
-  lg: 'px-gutter-xl py-3.5 text-label-lg',
+  lg: 'px-gutter-xl py-2.5 text-label-lg',
 };
 
 function getClasses(variant: ButtonVariant, size: ButtonSize, className?: string) {
   return [
-    'inline-flex items-center justify-center gap-gutter-sm rounded-full font-label transition-all duration-state-change ease-state-change hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:pointer-events-none',
+    'inline-flex items-center justify-center gap-gutter-sm rounded-full font-label transition-colors duration-state-change disabled:opacity-60 disabled:pointer-events-none',
     variantClasses[variant],
     sizeClasses[size],
     className || '',

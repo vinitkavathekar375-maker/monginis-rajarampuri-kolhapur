@@ -1,93 +1,84 @@
-export type ProductCategoryId = 'all' | 'cakes' | 'pizzas' | 'sandwiches' | 'snacks';
+export type ProductCategoryId = 'all' | 'cakes' | 'pizzas' | 'snacks';
 
 export interface ProductItem {
   id: string;
   name: string;
   category: Exclude<ProductCategoryId, 'all'>;
   diet?: 'veg' | 'non-veg';
-  badge: string;
-  badgeTone: 'tertiary' | 'secondary' | 'neutral';
+  subtitle: string;
+  priceNote: string;
   image: string;
   alt: string;
   description: string;
-  needsThumbnailCrop?: boolean;
 }
 
 export const PRODUCT_CATEGORIES: { id: ProductCategoryId; label: string }[] = [
   { id: 'all', label: 'All (16)' },
   { id: 'cakes', label: 'Cakes & Pastries' },
   { id: 'pizzas', label: 'Pizzas' },
-  { id: 'sandwiches', label: 'Sandwiches' },
-  { id: 'snacks', label: 'Bakery Snacks' },
+  { id: 'snacks', label: 'Sandwiches & Snacks' },
 ];
 
 export const PRODUCTS: ProductItem[] = [
-  // Cakes, Pastries & Desserts
   {
     id: 'special-cake',
     name: 'Special Cake',
     category: 'cakes',
-    badge: 'Cake',
-    badgeTone: 'tertiary',
-    image: '/assets/cakes/special-cake.jpg',
-    alt: 'Special chocolate celebration cake with white cream roses',
-    description: 'Dark chocolate celebration glaze finished with hand-piped white cream roses and cherries.',
-    needsThumbnailCrop: true,
+    subtitle: 'Celebration Cake',
+    priceNote: '500g / 1kg · Price on enquiry',
+    image: '/assets/food/special-cake.jpg',
+    alt: 'Two-tier celebration cake finished with fresh berries and dark chocolate curls',
+    description: 'Layered cream celebration cake dressed with berries, chocolate curls, and soft buttercream.',
   },
   {
     id: 'rasmalai-cake-slice',
     name: 'Rasmalai Cake Slice',
     category: 'cakes',
-    badge: 'Cake',
-    badgeTone: 'tertiary',
-    image: '/assets/cakes/rasmalai-cake-slice.jpg',
-    alt: 'Rasmalai cake with saffron-cream frosting in bakery chiller',
-    description: 'Saffron-tinted whipped cream celebration cake inspired by classic rasmalai.',
-    needsThumbnailCrop: true,
+    subtitle: 'Signature Slice',
+    priceNote: 'Chilled counter · Price on enquiry',
+    image: '/assets/food/rasmalai-cake-slice.jpg',
+    alt: 'Saffron-infused Rasmalai cake slice topped with pistachios and rose petals',
+    description: 'Saffron-tinted sponge layered with creamy rasmalai mousse, crushed pistachios, and dried rose petals.',
   },
   {
     id: 'chocolate-cake',
     name: 'Chocolate Cake',
     category: 'cakes',
-    badge: 'Cake',
-    badgeTone: 'tertiary',
-    image: '/assets/cakes/chocolate-cake.jpg',
-    alt: 'Custom chocolate cake topped with pink icing roses and fruit',
-    description: 'Rich chocolate celebration cake with glossy ganache and custom floral piping.',
-    needsThumbnailCrop: true,
+    subtitle: 'Celebration Cake',
+    priceNote: '500g / 1kg · Price on enquiry',
+    image: '/assets/food/chocolate-cake.jpg',
+    alt: 'Glossy dark chocolate truffle cake with chocolate shavings',
+    description: 'Velvety cocoa sponge and silky mousse finished in dark mirror ganache and chocolate curls.',
   },
   {
     id: 'butterscotch-pastry-cake',
-    name: 'Butterscotch Pastry Cake',
+    name: 'Butterscotch Cake',
     category: 'cakes',
-    badge: 'Pastry',
-    badgeTone: 'tertiary',
-    image: '/assets/pastries/butterscotch-pastry-cake.jpg',
-    alt: 'White cream butterscotch birthday cake with cherry border',
-    description: 'Classic cream-frosted birthday cake with piped border swirls and glazed cherries.',
-    needsThumbnailCrop: true,
+    subtitle: 'Pastry Cake',
+    priceNote: '500g / 1kg · Price on enquiry',
+    image: '/assets/food/butterscotch-pastry-cake.jpg',
+    alt: 'Caramel butterscotch cream cake',
+    description: 'Light sponge swirled with caramel cream and crunchy golden praline notes.',
   },
   {
     id: 'cheese-cake',
-    name: 'Cheese Cake',
+    name: 'Baked Cheese Cake',
     category: 'cakes',
-    badge: 'Dessert',
-    badgeTone: 'tertiary',
-    image: '/assets/cakes/cheese-cake.jpg',
-    alt: 'Golden baked cheesecake slice on a white plate',
-    description: 'Velvety baked cheesecake slice on a dark biscuit crumb base.',
-    needsThumbnailCrop: true,
+    subtitle: 'Chilled Dessert',
+    priceNote: 'Slice · Price on enquiry',
+    image: '/assets/food/cheese-cake.jpg',
+    alt: 'Baked cheesecake slice on a ceramic plate',
+    description: 'Rich, smooth baked cheesecake slice resting on a buttery biscuit crumb base.',
   },
   {
     id: 'chocolate-pastry',
     name: 'Chocolate Pastry',
     category: 'cakes',
-    badge: 'Pastry',
-    badgeTone: 'tertiary',
-    image: '/assets/pastries/chocolate-pastry.jpg',
-    alt: 'Chocolate pastries topped with wafer cookies',
-    description: 'Layered cocoa pastries topped with creamy swirl and chocolate biscuit garnish.',
-    needsThumbnailCrop: true,
+    subtitle: 'Pastry Slice',
+    priceNote: 'Single slice · Price on enquiry',
+    image: '/assets/food/chocolate-pastry.jpg',
+    alt: 'Layered dark chocolate pastry slice',
+    description: 'Individual celebration slice with alternating cocoa sponge and whipped truffle cream.',
   },
 
   // Pizzas
@@ -95,182 +86,111 @@ export const PRODUCTS: ProductItem[] = [
     id: 'indian-tikka-pizza',
     name: 'Indian Tikka Pizza',
     category: 'pizzas',
-    badge: 'Pizza',
-    badgeTone: 'secondary',
-    image: '/assets/pizzas/indian-tikka-pizza.jpg',
-    alt: 'Sliced Indian Tikka Pizza topped with spiced veggies and cheese',
-    description: 'Generously topped baked pizza with spiced tikka flavours and melted cheese.',
-    needsThumbnailCrop: true,
+    diet: 'veg',
+    subtitle: 'Hot Café Pizza',
+    priceNote: 'Confirm price in-store',
+    image: '/assets/food/indian-tikka-pizza.jpg',
+    alt: 'Freshly baked Indian Tikka Pizza topped with charred paneer and peppers',
+    description: 'Blistered crust topped with spiced tikka paneer, red onions, herbs, and melted cheese.',
   },
   {
     id: 'margherita-pizza',
     name: 'Margherita Pizza',
     category: 'pizzas',
     diet: 'veg',
-    badge: 'Pizza',
-    badgeTone: 'secondary',
-    image: '/assets/pizzas/margherita-pizza.jpg',
-    alt: 'Classic Margherita Pizza served on a wooden board',
-    description: 'Crisp-edged crust finished with tomato sauce, melted cheese, basil, and cherry tomatoes.',
-    needsThumbnailCrop: true,
+    subtitle: 'Hot Café Pizza',
+    priceNote: 'Confirm price in-store',
+    image: '/assets/food/margherita-pizza.jpg',
+    alt: 'Classic Margherita Pizza with fresh basil on a wooden board',
+    description: 'Hand-stretched crust finished with tomato sauce, melted mozzarella, and fragrant basil leaves.',
   },
   {
     id: 'pesto-pizza',
     name: 'Pesto Pizza',
     category: 'pizzas',
     diet: 'veg',
-    badge: 'Pizza',
-    badgeTone: 'secondary',
-    image: '/assets/pizzas/pesto-pizza.jpg',
-    alt: 'Herb pesto pizza served alongside creamy dip',
-    description: 'Aromatic herb pesto base with melted cheese, olives, and capsicum.',
-    needsThumbnailCrop: true,
+    subtitle: 'Hot Café Pizza',
+    priceNote: 'Confirm price in-store',
+    image: '/assets/food/pesto-pizza.jpg',
+    alt: 'Aromatic herb pesto pizza served warm',
+    description: 'Crisp-edged base layered with vibrant basil pesto, cheese, and garden vegetables.',
   },
   {
     id: 'veg-cheese-pizza',
     name: 'Veg Cheese Pizza',
     category: 'pizzas',
     diet: 'veg',
-    badge: 'Pizza',
-    badgeTone: 'secondary',
-    image: '/assets/pizzas/veg-cheese-pizza.jpg',
-    alt: 'Pan-baked Veg Cheese Pizza with fresh tomato slices',
-    description: 'Loaded vegetable and cheese pan pizza baked golden at the edges.',
-    needsThumbnailCrop: true,
+    subtitle: 'Hot Café Pizza',
+    priceNote: 'Confirm price in-store',
+    image: '/assets/food/veg-cheese-pizza.jpg',
+    alt: 'Loaded Veg Cheese Pizza baked golden',
+    description: 'Hearty vegetable and melted cheese pizza baked until bubbling and golden.',
   },
 
-  // Sandwiches
+  // Sandwiches & Snacks
   {
     id: 'bombay-chutney-sandwich',
-    name: 'Bombay Chutney Sandwich',
-    category: 'sandwiches',
+    name: 'Bombay Chutney',
+    category: 'snacks',
     diet: 'veg',
-    badge: 'Sandwich',
-    badgeTone: 'neutral',
-    image: '/assets/sandwiches/bombay-chutney-sandwich.jpg',
-    alt: 'Layered Bombay Chutney Sandwich on a plate',
-    description: 'Toasted layered sandwich packed with fresh vegetables and tangy green chutney.',
-    needsThumbnailCrop: true,
+    subtitle: 'Sandwich',
+    priceNote: 'Confirm price in-store',
+    image: '/assets/food/bombay-chutney-sandwich.jpg',
+    alt: 'Bombay Chutney Sandwich with fresh vegetables and mint chutney',
+    description: 'Toasted layered sandwich packed with fresh vegetables and tangy green mint chutney.',
   },
   {
     id: 'chicken-sandwich',
     name: 'Chicken Sandwich',
-    category: 'sandwiches',
+    category: 'snacks',
     diet: 'non-veg',
-    badge: 'Sandwich',
-    badgeTone: 'neutral',
-    image: '/assets/sandwiches/chicken-sandwich.jpg',
-    alt: 'Stacked Chicken Sandwich held with wooden picks',
-    description: 'Hearty toasted sandwich stacked with savoury chicken filling, lettuce, and cheese.',
-    needsThumbnailCrop: true,
+    subtitle: 'Sandwich',
+    priceNote: 'Confirm price in-store',
+    image: '/assets/food/chicken-sandwich.jpg',
+    alt: 'Toasted Chicken Sandwich stacked with greens',
+    description: 'Hearty toasted sandwich stacked with savoury chicken filling, crisp lettuce, and creamy dressing.',
   },
-
-  // Bakery Snacks
   {
     id: 'paneer-puff',
     name: 'Paneer Puff',
     category: 'snacks',
     diet: 'veg',
-    badge: 'Snack',
-    badgeTone: 'neutral',
-    image: '/assets/products/paneer-puff.jpg',
-    alt: 'Golden flaky Paneer Puff served on a white plate',
-    description: 'Flaky, golden-baked puff pastry filled with spiced paneer.',
-    needsThumbnailCrop: true,
+    subtitle: 'Bakery Snack',
+    priceNote: 'Confirm price in-store',
+    image: '/assets/food/paneer-puff.jpg',
+    alt: 'Golden flaky Paneer Puff filled with spiced paneer and peas',
+    description: 'Crisp, buttery layered puff pastry filled with warmly spiced paneer and peas.',
   },
   {
     id: 'chicken-tamales',
     name: 'Chicken Tamales',
     category: 'snacks',
     diet: 'non-veg',
-    badge: 'Snack',
-    badgeTone: 'neutral',
-    image: '/assets/products/chicken-tamales.jpg',
-    alt: 'Crispy golden Chicken Tamales served with yellow dip',
-    description: 'Crispy savoury snack bites plated with a side of dipping sauce.',
-    needsThumbnailCrop: true,
+    subtitle: 'Bakery Snack',
+    priceNote: 'Confirm price in-store',
+    image: '/assets/food/chicken-tamales.jpg',
+    alt: 'Crispy savoury Chicken Tamales bites served with dip',
+    description: 'Crispy savoury bites plated warm with a side of tangy dipping sauce.',
   },
   {
     id: 'roll-manchurian',
     name: 'Roll Manchurian',
     category: 'snacks',
-    badge: 'Snack',
-    badgeTone: 'neutral',
-    image: '/assets/products/roll-manchurian.jpg',
-    alt: 'Freshly baked rolls and Manchurian display tray',
-    description: 'Bakery counter tray featuring soft rolls and savoury Manchurian bites.',
-    needsThumbnailCrop: true,
+    subtitle: 'Bakery Snack',
+    priceNote: 'Confirm price in-store',
+    image: '/assets/food/roll-manchurian.jpg',
+    alt: 'Warm savoury Roll Manchurian bakery bites',
+    description: 'Freshly baked soft rolls paired with bold, savoury Manchurian filling.',
   },
   {
     id: 'savory-snack',
     name: 'Savory Snack Platter',
     category: 'snacks',
-    badge: 'Snack',
-    badgeTone: 'neutral',
-    image: '/assets/products/savory-snack.jpg',
-    alt: 'Loaded cheesy fries and savoury snack plate',
-    description: 'Warm, shareable café platter topped with melted cheese and seasoning.',
-    needsThumbnailCrop: true,
-  },
-];
-
-export interface FeaturedCategoryCard {
-  id: ProductCategoryId;
-  title: string;
-  subtitle: string;
-  image: string;
-  alt: string;
-  needsThumbnailCrop?: boolean;
-}
-
-export const FEATURED_CATEGORIES: FeaturedCategoryCard[] = [
-  {
-    id: 'cakes',
-    title: 'Celebration Cakes',
-    subtitle: 'Chocolate, Rasmalai & Special Cakes',
-    image: '/assets/cakes/chocolate-cake.jpg',
-    alt: 'Celebration Chocolate Cake',
-    needsThumbnailCrop: true,
-  },
-  {
-    id: 'cakes',
-    title: 'Pastries',
-    subtitle: 'Butterscotch Pastry & Chocolate Pastries',
-    image: '/assets/pastries/butterscotch-pastry-cake.jpg',
-    alt: 'Butterscotch Pastry Cake',
-    needsThumbnailCrop: true,
-  },
-  {
-    id: 'pizzas',
-    title: 'Pizzas',
-    subtitle: 'Indian Tikka, Margherita, Pesto & Veg Cheese',
-    image: '/assets/pizzas/indian-tikka-pizza.jpg',
-    alt: 'Indian Tikka Pizza',
-    needsThumbnailCrop: true,
-  },
-  {
-    id: 'sandwiches',
-    title: 'Sandwiches',
-    subtitle: 'Bombay Chutney & Chicken Sandwiches',
-    image: '/assets/sandwiches/bombay-chutney-sandwich.jpg',
-    alt: 'Bombay Chutney Sandwich',
-    needsThumbnailCrop: true,
-  },
-  {
-    id: 'snacks',
-    title: 'Bakery Snacks',
-    subtitle: 'Paneer Puff, Roll Manchurian & Savoury Bites',
-    image: '/assets/products/paneer-puff.jpg',
-    alt: 'Paneer Puff snack',
-    needsThumbnailCrop: true,
-  },
-  {
-    id: 'cakes',
-    title: 'Desserts',
-    subtitle: 'Cheese Cake & Chilled Sweet Treats',
-    image: '/assets/cakes/cheese-cake.jpg',
-    alt: 'Baked Cheese Cake slice',
-    needsThumbnailCrop: true,
+    subtitle: 'Café Share Plate',
+    priceNote: 'Confirm price in-store',
+    image: '/assets/food/savory-snack.jpg',
+    alt: 'Loaded cheesy café snack platter',
+    description: 'Warm shareable plate topped with melted cheese and herbs—great alongside coffee.',
   },
 ];
 
@@ -279,119 +199,103 @@ export interface GalleryPhoto {
   src: string;
   alt: string;
   caption: string;
-  category: 'bakery' | 'cakes' | 'savory';
-  aspect: 'wide' | 'landscape' | 'square';
-  needsThumbnailCrop?: boolean;
+  category: 'shop' | 'cakes' | 'snacks';
+  isRealStorePhoto?: boolean;
 }
 
+/**
+ * Balanced blend: REAL shop/ambience photos from the Kolhapur storefront & PDF,
+ * paired with natural editorial food photography for cakes, pizzas, and snacks.
+ */
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'storefront',
     src: '/assets/bakery/storefront.jpg',
-    alt: 'Monginis Cake Shop Rajarampuri storefront',
-    caption: 'Monginis Cake Shop Storefront — Rajarampuri, 1st Lane',
-    category: 'bakery',
-    aspect: 'wide',
-    needsThumbnailCrop: false,
+    alt: 'Monginis Cake Shop Rajarampuri storefront signboard',
+    caption: 'Rajarampuri Storefront (Real Photo)',
+    category: 'shop',
+    isRealStorePhoto: true,
   },
   {
     id: 'special-cake',
-    src: '/assets/cakes/special-cake.jpg',
-    alt: 'Special Celebration Cake with white cream roses',
+    src: '/assets/food/special-cake.jpg',
+    alt: 'Special Celebration Cake with berries and chocolate curls',
     caption: 'Special Celebration Cake',
     category: 'cakes',
-    aspect: 'square',
-    needsThumbnailCrop: true,
   },
   {
     id: 'ambience-seating',
     src: '/assets/bakery/ambience-seating.jpg',
     alt: 'Dine-in seating area',
-    caption: 'Dine-In Seating & Ambience (from reference PDF)',
-    category: 'bakery',
-    aspect: 'landscape',
-    needsThumbnailCrop: false,
+    caption: 'Dine-In Seating (Real Photo)',
+    category: 'shop',
+    isRealStorePhoto: true,
   },
   {
     id: 'indian-tikka-pizza',
-    src: '/assets/pizzas/indian-tikka-pizza.jpg',
+    src: '/assets/food/indian-tikka-pizza.jpg',
     alt: 'Indian Tikka Pizza',
     caption: 'Indian Tikka Pizza',
-    category: 'savory',
-    aspect: 'square',
-    needsThumbnailCrop: true,
+    category: 'snacks',
   },
   {
     id: 'rasmalai-cake-slice',
-    src: '/assets/cakes/rasmalai-cake-slice.jpg',
+    src: '/assets/food/rasmalai-cake-slice.jpg',
     alt: 'Rasmalai Cake Slice',
-    caption: 'Rasmalai Cake',
+    caption: 'Rasmalai Cake Slice',
     category: 'cakes',
-    aspect: 'square',
-    needsThumbnailCrop: true,
   },
   {
     id: 'ambience-patio',
     src: '/assets/bakery/ambience-patio.jpg',
-    alt: 'Outdoor evening patio seating',
-    caption: 'Evening Patio Seating (from reference PDF)',
-    category: 'bakery',
-    aspect: 'landscape',
-    needsThumbnailCrop: false,
+    alt: 'Evening patio seating',
+    caption: 'Evening Patio Seating (Real Photo)',
+    category: 'shop',
+    isRealStorePhoto: true,
   },
   {
     id: 'cheese-cake',
-    src: '/assets/cakes/cheese-cake.jpg',
-    alt: 'Cheese Cake slice',
-    caption: 'Cheese Cake Slice',
+    src: '/assets/food/cheese-cake.jpg',
+    alt: 'Baked Cheese Cake slice',
+    caption: 'Baked Cheese Cake',
     category: 'cakes',
-    aspect: 'square',
-    needsThumbnailCrop: true,
   },
   {
     id: 'pastry-display',
     src: '/assets/pastries/pastry-display.jpg',
     alt: 'Pastry display counter',
-    caption: 'Pastry Display Counter (from reference PDF)',
-    category: 'cakes',
-    aspect: 'landscape',
-    needsThumbnailCrop: false,
+    caption: 'Pastry Display Counter (Real Photo)',
+    category: 'shop',
+    isRealStorePhoto: true,
   },
   {
     id: 'bombay-chutney-sandwich',
-    src: '/assets/sandwiches/bombay-chutney-sandwich.jpg',
+    src: '/assets/food/bombay-chutney-sandwich.jpg',
     alt: 'Bombay Chutney Sandwich',
     caption: 'Bombay Chutney Sandwich',
-    category: 'savory',
-    aspect: 'square',
-    needsThumbnailCrop: true,
+    category: 'snacks',
   },
   {
     id: 'chocolate-cake',
-    src: '/assets/cakes/chocolate-cake.jpg',
-    alt: 'Chocolate Celebration Cake',
-    caption: 'Chocolate Celebration Cake',
+    src: '/assets/food/chocolate-cake.jpg',
+    alt: 'Chocolate Truffle Cake',
+    caption: 'Chocolate Truffle Cake',
     category: 'cakes',
-    aspect: 'square',
-    needsThumbnailCrop: true,
   },
   {
     id: 'margherita-pizza',
-    src: '/assets/pizzas/margherita-pizza.jpg',
-    alt: 'Margherita Pizza',
+    src: '/assets/food/margherita-pizza.jpg',
+    alt: 'Margherita Pizza on wooden board',
     caption: 'Margherita Pizza',
-    category: 'savory',
-    aspect: 'square',
-    needsThumbnailCrop: true,
+    category: 'snacks',
   },
   {
     id: 'ambience-entrance',
     src: '/assets/bakery/ambience-entrance.jpg',
     alt: 'Bakery evening entrance',
-    caption: 'Evening Entrance (from reference PDF)',
-    category: 'bakery',
-    aspect: 'landscape',
-    needsThumbnailCrop: false,
+    caption: 'Evening Entrance (Real Photo)',
+    category: 'shop',
+    isRealStorePhoto: true,
   },
 ];
 
@@ -404,27 +308,20 @@ export interface ReviewEntry {
   sourceNote: string;
 }
 
-/**
- * Sample review quotes extracted from Pages 2–3 of the supplied reference PDF.
- * Note: The PDF mixes screenshots from another Kolhapur bakery listing ("The Oven Milano's",
- * rated 4.2 ★ / 287 reviews) with Monginis Cake Shop (rated 4.4 ★ / 172 reviews).
- * We do NOT mix ratings — these quotes are explicitly labelled as reference PDF feedback
- * so the owner can verify or replace them with live Monginis reviews before publishing.
- */
 export const REFERENCE_PDF_REVIEWS: ReviewEntry[] = [
   {
     id: 'siddhi-chavan',
     author: 'Siddhi Chavan',
-    meta: 'Local Guide · 26 reviews · 22 photos',
+    meta: 'Local Guide · 26 reviews',
     rating: 4,
     quote:
-      'Amazing ambience and service. Food is fresh and tasty. I had coffee, Croissant and paneer puff. Everything I ordered was very tasty, I highly recommend this place.',
+      'Amazing ambience and service. Food is fresh and tasty. I had coffee, croissant and paneer puff. Everything I ordered was very tasty, I highly recommend this place.',
     sourceNote: 'Customer review excerpt · View live Google listing for latest feedback',
   },
   {
     id: 'rahul-misal',
     author: 'Rahul Misal',
-    meta: 'Local Guide · 7 reviews · 47 photos',
+    meta: 'Local Guide · 7 reviews',
     rating: 5,
     quote:
       'Absolute hidden gem for bakery lovers! Freshly baked croissants, delicious pastries, and a lovely, cozy atmosphere. Will definitely be coming back!',
