@@ -24,14 +24,14 @@ function DietLine({ item }: { item: MenuItem }) {
   if (!item.diet) return null;
   if (item.diet === 'both') {
     return (
-      <span className="inline-flex items-center gap-2 text-label-sm font-label text-[#5D3F30]">
-        <span className="inline-flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-veg" aria-hidden="true" />
+      <span className="inline-flex items-center gap-2 text-body-md font-label text-[#5D3F30]">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-veg" aria-hidden="true" />
           Veg
         </span>
         <span className="text-outline">/</span>
-        <span className="inline-flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-non-veg" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-non-veg" aria-hidden="true" />
           Chicken
         </span>
       </span>
@@ -39,9 +39,9 @@ function DietLine({ item }: { item: MenuItem }) {
   }
   const isVeg = item.diet === 'veg';
   return (
-    <span className="inline-flex items-center gap-1 text-label-sm font-label text-[#5D3F30]">
+    <span className="inline-flex items-center gap-1.5 text-body-md font-label text-[#5D3F30]">
       <span
-        className={`w-2 h-2 rounded-full ${isVeg ? 'bg-veg' : 'bg-non-veg'}`}
+        className={`w-2.5 h-2.5 rounded-full ${isVeg ? 'bg-veg' : 'bg-non-veg'}`}
         aria-hidden="true"
       />
       {isVeg ? 'Veg' : 'Non-Veg'}
@@ -131,8 +131,8 @@ function MobileCategoryBranch({
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const rowHeight = 104;
-  const totalHeight = Math.max(items.length * rowHeight + 24, 160);
+  const rowHeight = 132;
+  const totalHeight = Math.max(items.length * rowHeight + 28, 180);
 
   useEffect(() => {
     const scope = containerRef.current;
@@ -266,35 +266,37 @@ function MobileCategoryBranch({
           <li
             key={item.id}
             style={{ minHeight: `${rowHeight}px` }}
-            className="flex flex-col justify-center pl-4 pr-2 border-b border-outline-variant/35 last:border-b-0 py-2"
+            className="flex flex-col justify-center pl-4 pr-2 border-b border-outline-variant/35 last:border-b-0 py-3"
           >
-            <div data-m-name className="flex items-center gap-2.5">
+            <div data-m-name className="flex items-center gap-3.5">
               {item.image && (
                 <img
                   src={item.image}
                   alt={item.imageAlt ?? item.name}
                   loading="lazy"
                   decoding="async"
-                  className="w-9 h-9 rounded-full object-cover border border-outline-variant/80 shrink-0"
+                  className="w-16 h-16 rounded-full object-cover border-2 border-white shadow-botanical-sm shrink-0"
                 />
               )}
-              <span className="font-display text-headline-sm text-[#452719] leading-snug">
-                {item.name}
-              </span>
-            </div>
+              <div className="min-w-0">
+                <span className="block font-display text-[20px] text-[#452719] leading-snug">
+                  {item.name}
+                </span>
 
-            <div data-m-meta className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 pl-0.5">
-              <DietLine item={item} />
-              <span className="font-label text-label-md text-terracotta tabular-nums">
-                {item.priceLabel ?? 'Price on enquiry'}
-              </span>
-              <Link
-                to={`/contact?item=${encodeURIComponent(item.name)}`}
-                className="inline-flex items-center gap-1 font-label text-label-sm text-sage-dark underline hover:text-terracotta"
-              >
-                Enquire
-                <ArrowRight className="w-3 h-3" aria-hidden="true" />
-              </Link>
+                <div data-m-meta className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
+                  <DietLine item={item} />
+                  <span className="font-label text-label-lg text-terracotta font-semibold tabular-nums">
+                    {item.priceLabel ?? 'Price on enquiry'}
+                  </span>
+                  <Link
+                    to={`/contact?item=${encodeURIComponent(item.name)}`}
+                    className="inline-flex items-center gap-1 font-label text-label-md text-sage-dark underline hover:text-terracotta"
+                  >
+                    Enquire
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
             </div>
           </li>
         ))}
@@ -322,18 +324,18 @@ export function TreeOfFlavours() {
   // Compute organic Y anchor positions along the desktop tree canvas
   // Every sub-branch sprouts seamlessly from the main calligraphic bough (zero floating gaps!)
   const desktopGeometry = useMemo(() => {
-    const svgW = 860;
+    const svgW = 900;
     const count = itemsForDisplayed.length;
-    const svgH = Math.max(460, count * 88 + 92);
+    const svgH = Math.max(580, count * 124 + 90);
     const trunkStartX = 0;
     const trunkStartY = svgH * 0.54;
-    const splitX = 250;
+    const splitX = 235;
     const splitY = svgH * 0.5;
 
     // Exact cubic Bezier evaluation helper on the main branch so every sub-branch anchors ON the curve
-    const cp1x = 85;
+    const cp1x = 80;
     const cp1y = trunkStartY + 32;
-    const cp2x = 165;
+    const cp2x = 158;
     const cp2y = splitY - 34;
     const evalMain = (t: number) => {
       const mt = 1 - t;
@@ -351,12 +353,12 @@ export function TreeOfFlavours() {
     };
 
     const tipPositions = itemsForDisplayed.map((_, idx) => {
-      const topPad = count === 3 ? 98 : count === 4 ? 70 : count === 5 ? 62 : 56;
-      const bottomPad = count === 3 ? 98 : count === 4 ? 70 : count === 5 ? 62 : 56;
+      const topPad = count === 3 ? 112 : count === 4 ? 86 : count === 5 ? 78 : 74;
+      const bottomPad = count === 3 ? 112 : count === 4 ? 86 : count === 5 ? 78 : 74;
       const span = svgH - topPad - bottomPad;
       const y = count === 1 ? svgH / 2 : topPad + (span * idx) / (count - 1);
-      const midFactor = count > 1 ? 1 - Math.abs(idx / (count - 1) - 0.5) * 1.35 : 1;
-      const endX = 480 + Math.round(midFactor * 48);
+      const midFactor = count > 1 ? 1 - Math.abs(idx / (count - 1) - 0.5) * 1.25 : 1;
+      const endX = 420 + Math.round(midFactor * 42);
       // Anchor right onto the main bough between t = 0.80 and t = 1.0 so shoots visually fork naturally
       const tAnchor = count === 1 ? 1 : 0.82 + (0.18 * idx) / (count - 1);
       const anchor = evalMain(tAnchor);
@@ -397,6 +399,7 @@ export function TreeOfFlavours() {
     const leaves = Array.from(scope.querySelectorAll('[data-leaf]'));
     const blossoms = Array.from(scope.querySelectorAll('[data-blossom]'));
     const particles = Array.from(scope.querySelectorAll('[data-burst]'));
+    const photos = Array.from(scope.querySelectorAll('[data-item-photo]'));
     const names = Array.from(scope.querySelectorAll('[data-item-name]'));
     const metas = Array.from(scope.querySelectorAll('[data-item-meta]'));
 
@@ -405,7 +408,7 @@ export function TreeOfFlavours() {
         [mainBranch, mainVein, mainSwirl, ...subBranches, ...subSwirls].filter(Boolean),
         { strokeDashoffset: 0, opacity: 1 }
       );
-      gsap.set([...leaves, ...blossoms], { scale: 1, opacity: 1 });
+      gsap.set([...leaves, ...blossoms, ...photos], { scale: 1, opacity: 1 });
       gsap.set([...names, ...metas], { x: 0, y: 0, opacity: 1 });
       gsap.set(particles, { opacity: 0 });
       isTransitioningRef.current = false;
@@ -421,6 +424,7 @@ export function TreeOfFlavours() {
 
       gsap.set(leaves, { scale: 0, opacity: 0 });
       gsap.set(blossoms, { scale: 0, opacity: 0 });
+      gsap.set(photos, { scale: 0.8, opacity: 0 });
       gsap.set(particles, { scale: 0, opacity: 0, x: 0, y: 0 });
       gsap.set(names, { x: -16, opacity: 0 });
       gsap.set(metas, { y: 8, opacity: 0 });
@@ -503,7 +507,14 @@ export function TreeOfFlavours() {
           });
         }
 
-        // 4. Item name appears first
+        // 4. Optional medium circular photo blooms alongside the item name
+        if (photos[idx]) {
+          tl.to(
+            photos[idx],
+            { scale: 1, opacity: 1, duration: 0.44, ease: 'back.out(1.6)' },
+            startAt + 0.36
+          );
+        }
         if (names[idx]) {
           tl.to(
             names[idx],
@@ -654,11 +665,11 @@ export function TreeOfFlavours() {
                     : 'bg-surface-container-lowest/70 hover:bg-primary-container/60 text-[#452719] border border-outline-variant/70'
                 }`}
               >
-                <span className="block font-display text-title-md leading-tight">
+                <span className="block font-display text-[18px] leading-tight">
                   {cat.label}
                 </span>
                 <span
-                  className={`block font-body text-[11px] leading-tight mt-0.5 ${
+                  className={`block font-body text-[12px] leading-tight mt-0.5 ${
                     isActive ? 'text-sage-light' : 'text-on-surface-variant'
                   }`}
                 >
@@ -821,61 +832,68 @@ export function TreeOfFlavours() {
               <div
                 className="pointer-events-none absolute"
                 style={{
-                  left: '11%',
-                  top: `${((desktopGeometry.splitY - 68) / desktopGeometry.svgH) * 100}%`,
+                  left: '6%',
+                  top: `${((desktopGeometry.splitY - 76) / desktopGeometry.svgH) * 100}%`,
                 }}
               >
-                <span className="font-display text-headline-sm text-[#452719] tracking-wide uppercase">
+                <span className="font-display text-[28px] leading-none text-[#452719] tracking-wide uppercase">
                   {activeCategoryMeta?.label}
                 </span>
-                <span className="block h-0.5 w-12 bg-[#C68A52] rounded-full mt-1" />
+                <span className="block h-1 w-14 bg-[#C68A52] rounded-full mt-1.5" />
               </div>
 
-              {/* Minimal Floating Food Labels anchored directly at each branch tip */}
+              {/* Medium Floating Food Photos & Labels anchored directly at each branch tip */}
               {itemsForDisplayed.map((item, idx) => {
                 const pos = desktopGeometry.tipPositions[idx];
                 const topPct = (pos.y / desktopGeometry.svgH) * 100;
-                const leftPct = ((pos.endX + 18) / desktopGeometry.svgW) * 100;
+                const leftPct = ((pos.endX + 20) / desktopGeometry.svgW) * 100;
 
                 return (
                   <div
                     key={item.id}
-                    className="absolute -translate-y-1/2 pr-gutter-md max-w-[300px]"
+                    className="absolute -translate-y-1/2 pr-gutter-md max-w-[440px]"
                     style={{
                       top: `${topPct}%`,
                       left: `${leftPct}%`,
                     }}
                   >
-                    <div data-item-name className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-4">
                       {item.image && (
                         <img
+                          data-item-photo
                           src={item.image}
                           alt={item.imageAlt ?? item.name}
                           loading="lazy"
                           decoding="async"
-                          className="w-10 h-10 rounded-full object-cover border-2 border-white shadow-botanical-sm shrink-0"
+                          className="w-20 h-20 rounded-full object-cover border-[3px] border-white shadow-botanical-md shrink-0"
                         />
                       )}
-                      <h3 className="font-display text-title-lg text-[#452719] leading-tight">
-                        {item.name}
-                      </h3>
-                    </div>
 
-                    <div
-                      data-item-meta
-                      className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1"
-                    >
-                      <DietLine item={item} />
-                      <span className="font-label text-label-md text-terracotta font-semibold tabular-nums">
-                        {item.priceLabel ?? 'Price on enquiry'}
-                      </span>
-                      <Link
-                        to={`/contact?item=${encodeURIComponent(item.name)}`}
-                        className="inline-flex items-center gap-0.5 font-label text-label-sm text-sage-dark underline hover:text-terracotta transition-colors"
-                      >
-                        Enquire
-                        <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                      </Link>
+                      <div className="min-w-0">
+                        <h3
+                          data-item-name
+                          className="font-display text-[23px] text-[#452719] leading-snug"
+                        >
+                          {item.name}
+                        </h3>
+
+                        <div
+                          data-item-meta
+                          className="flex flex-wrap items-center gap-x-3.5 gap-y-1 mt-1"
+                        >
+                          <DietLine item={item} />
+                          <span className="font-label text-title-md text-terracotta font-semibold tabular-nums">
+                            {item.priceLabel ?? 'Price on enquiry'}
+                          </span>
+                          <Link
+                            to={`/contact?item=${encodeURIComponent(item.name)}`}
+                            className="inline-flex items-center gap-1 font-label text-label-md text-sage-dark underline hover:text-terracotta transition-colors"
+                          >
+                            Enquire
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </Link>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 );
