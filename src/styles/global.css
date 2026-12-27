@@ -80,8 +80,32 @@
   }
 }
 
+@keyframes pollenDrift {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate(5px, -10px);
+    opacity: 0.85;
+  }
+}
+
 .float-leaf {
   animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.pollen-float {
+  animation: pollenDrift 5.5s ease-in-out infinite;
+}
+
+.pollen-float-alt {
+  animation: pollenDrift 7s ease-in-out 1.4s infinite reverse;
+}
+
+.blossom-glow {
+  filter: drop-shadow(0 0 6px rgba(198, 138, 82, 0.72));
 }
 
 @media (prefers-reduced-motion: reduce) {
