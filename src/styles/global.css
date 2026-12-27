@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fff8ef;
+    color: #452719;
+  }
+
+  body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    background-color: #fff8ef;
+    color: #452719;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #452719;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 2px;
+    background-color: #c68a52;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current='page']::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Subtle CSS framing so scanned Google Maps thumbnail rounded edges & label slivers stay cleanly outside the card frame without modifying the original files */
+  .photo-crop-square {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 32%;
+    transform: scale(1.16);
+    transform-origin: 50% 35%;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .photo-crop-square {
+    transform: scale(1.22);
+  }
+
+  .photo-crop-clean {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.04);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .photo-crop-clean {
+    transform: scale(1.1);
+  }
+
+  .patisserie-frame {
+    background: radial-gradient(circle at top left, #fff8ef 0%, #f4e7d5 100%);
+  }
+
+  .cream-dots-bg {
+    background-image: radial-gradient(rgba(198, 138, 82, 0.14) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+/* Decorative floating CSS shapes (lightweight transform-only animations) */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+
+@keyframes floatAlt {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-8deg);
+  }
+}
+
+.float-crumb {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.float-star {
+  animation: floatAlt 6.5s ease-in-out infinite;
+}
+
+.float-crumb-delay {
+  animation: floatSlow 7s ease-in-out 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .float-crumb,
+  .float-star,
+  .float-crumb-delay {
+    animation: none !important;
+  }
+
+  .photo-crop-square,
+  .photo-crop-clean {
+    transition: none !important;
+  }
+}
+
+/* Hide scrollbars cleanly on horizontal chip strips where needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
